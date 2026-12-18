@@ -2,7 +2,7 @@
 const CONFIG = Object.freeze({
   venue: '', // ضع اسم القاعة هنا عند معرفته
   mapUrl: 'https://maps.app.goo.gl/angNN8jJLXBxbTu49?g_st=iw',
-  date: '2026-04-01T19:00:00+02:00', // 7 مساءً بتوقيت القاهرة
+  date: '2027-04-01T19:00:00+02:00', // 7 مساءً بتوقيت القاهرة
   eventDurationHours: 5, // مدة افتراضية للتقويم فقط
   publicUrl: '' // رابط الموقع المنشور (اختياري)
 });
@@ -70,9 +70,9 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) tick
 const compact=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
 const gcal=new URL('https://calendar.google.com/calendar/render');Object.entries({action:'TEMPLATE',text:eventTitle,dates:`${compact(start)}/${compact(end)}`,ctz:'Africa/Cairo',location:CONFIG.venue||CONFIG.mapUrl,details:`اللوكيشن: ${CONFIG.mapUrl}`}).forEach(([k,v])=>gcal.searchParams.set(k,v));$('calendar').href=gcal.href;
 function escIcs(s){return String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');}
-$('ics').addEventListener('click',()=>{const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ahmed Eman//Wedding Invitation//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:ahmed-eman-20260401T170000Z@wedding.invitation',`DTSTAMP:${compact(new Date())}`,`DTSTART:${compact(start)}`,`DTEND:${compact(end)}`,`SUMMARY:${escIcs(eventTitle)}`,`LOCATION:${escIcs(CONFIG.venue||CONFIG.mapUrl)}`,`DESCRIPTION:${escIcs('اللوكيشن: '+CONFIG.mapUrl)}`,'END:VEVENT','END:VCALENDAR',''].join('\r\n');const url=URL.createObjectURL(new Blob([text],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Ahmed-Eman-Wedding.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);});
+$('ics').addEventListener('click',()=>{const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ahmed Eman//Wedding Invitation//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:ahmed-eman-20270401T170000Z@wedding.invitation',`DTSTAMP:${compact(new Date())}`,`DTSTART:${compact(start)}`,`DTEND:${compact(end)}`,`SUMMARY:${escIcs(eventTitle)}`,`LOCATION:${escIcs(CONFIG.venue||CONFIG.mapUrl)}`,`DESCRIPTION:${escIcs('اللوكيشن: '+CONFIG.mapUrl)}`,'END:VEVENT','END:VCALENDAR',''].join('\r\n');const url=URL.createObjectURL(new Blob([text],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Ahmed-Eman-Wedding.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);});
 function shareUrl(){if(CONFIG.publicUrl)return CONFIG.publicUrl;if(location.protocol==='https:'||location.protocol==='http:'){const u=new URL(location.href);if(!['localhost','127.0.0.1','[::1]'].includes(u.hostname)){u.hash='';return u.href;}}return '';}
-const message='بكل الحب ندعوكم لحضور حفل زفاف أحمد وإيمان 🤍\nالأربعاء 1 أبريل 2026، الساعة 7 مساءً بتوقيت القاهرة.';
+const message='بكل الحب ندعوكم لحضور حفل زفاف أحمد وإيمان 🤍\nالخميس 1 أبريل 2027، الساعة 7 مساءً بتوقيت القاهرة.';
 function shareText(){return `${message}\n${shareUrl()||'اللوكيشن: '+CONFIG.mapUrl}`;}
 $('whatsapp').addEventListener('click',()=>window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank','noopener,noreferrer'));
 $('share').addEventListener('click',async()=>{const url=shareUrl();const text=shareText();if(navigator.share){try{await navigator.share({title:eventTitle,text:message,...(url?{url}:{text})});return;}catch(e){if(e.name==='AbortError')return;}}try{await navigator.clipboard.writeText(url||text);toast(url?'تم نسخ رابط الدعوة':'تم نسخ تفاصيل الدعوة واللوكيشن');}catch(e){window.prompt('انسخ الدعوة من هنا',url||text);}});
